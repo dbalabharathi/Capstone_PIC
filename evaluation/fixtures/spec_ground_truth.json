@@ -1,0 +1,50 @@
+[
+  {
+    "product_name": "Hikvision DS-2CD2T47G2-L",
+    "category": "IP Camera",
+    "ground_truth": {
+      "sensor": "1/1.8\" Progressive Scan CMOS",
+      "wifi": "unknown",
+      "gps": "unknown",
+      "adas": "unknown",
+      "storage": "MicroSD up to 256 GB"
+    },
+    "source_text": "The DS-2CD2T47G2-L features a 1/1.8\" Progressive Scan CMOS sensor delivering 4MP resolution. It supports local storage via MicroSD/SDHC/SDXC card, up to 256 GB. This is a wired IP camera with no built-in WiFi, GPS, or ADAS capabilities."
+  },
+  {
+    "product_name": "70mai A810",
+    "category": "Dashcam",
+    "ground_truth": {
+      "sensor": "1/1.8\" Sony STARVIS 2 IMX678",
+      "wifi": "Wi-Fi 5 2.4/5 GHz",
+      "gps": "Built-in GPS",
+      "adas": "ADAS+ (FCWS, LDWS, FCMR)",
+      "storage": "MicroSD up to 512 GB"
+    },
+    "source_text": "The 70mai A810 is equipped with a 1/1.8\" Sony STARVIS 2 IMX678 sensor. It supports dual-band Wi-Fi 5 (2.4GHz + 5GHz) and includes built-in GPS for route tracking. ADAS+ features include Forward Collision Warning (FCWS), Lane Departure Warning (LDWS), and Front Car Motion Reminder (FCMR). Supports MicroSD cards up to 512 GB."
+  },
+  {
+    "product_name": "Apple Watch Series 9",
+    "category": "Smartwatch",
+    "ground_truth": {
+      "sensor": "S9 SiP dual-core processor with 64-bit architecture",
+      "wifi": "Wi-Fi 4 2.4/5 GHz 802.11b/g/n",
+      "gps": "Precision dual-frequency L1 and L5 GPS",
+      "adas": "unknown",
+      "storage": "32 GB"
+    },
+    "source_text": "Apple Watch Series 9 is powered by the S9 SiP with a dual-core 64-bit processor. It supports 802.11b/g/n Wi-Fi (2.4 and 5 GHz). GPS uses precision dual-frequency L1 and L5. Storage is 32 GB. No ADAS features are present."
+  },
+  {
+    "product_name": "Sony WF-1000XM5",
+    "category": "TWS",
+    "ground_truth": {
+      "sensor": "unknown",
+      "wifi": "unknown",
+      "gps": "unknown",
+      "adas": "unknown",
+      "storage": "unknown"
+    },
+    "source_text": "Sony WF-1000XM5 true wireless earbuds feature industry-leading noise cancellation powered by the Integrated Processor V2. Bluetooth 5.3. Up to 8 hours battery life with ANC on. No sensor, WiFi, GPS, ADAS, or local storage specifications apply to this product."
+  }
+]

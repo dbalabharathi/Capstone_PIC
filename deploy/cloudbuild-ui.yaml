@@ -1,0 +1,39 @@
+steps:
+  # Build the UI container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-ui:$COMMIT_SHA'
+      - '-f'
+      - 'ui/Dockerfile'
+      - '.'
+
+  # Push to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-ui:$COMMIT_SHA'
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'pic-ui'
+      - '--image=us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-ui:$COMMIT_SHA'
+      - '--region=us-central1'
+      - '--platform=managed'
+      - '--allow-unauthenticated'
+      - '--service-account=pic-runner@$PROJECT_ID.iam.gserviceaccount.com'
+      - '--memory=1Gi'
+      - '--cpu=1'
+      - '--port=8501'
+      - '--set-env-vars=GCP_PROJECT_ID=$PROJECT_ID,GCS_BUCKET=pic-data,GCP_REGION=us-central1,PIC_BACKEND_URL=$_BACKEND_URL'
+
+substitutions:
+  _BACKEND_URL: 'https://pic-agent-placeholder-uc.a.run.app'
+
+images:
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-ui:$COMMIT_SHA'

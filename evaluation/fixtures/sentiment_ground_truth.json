@@ -1,0 +1,44 @@
+[
+  {
+    "product_name": "70mai A810",
+    "reviews": [
+      "Absolutely love this dashcam. Night vision is outstanding, captures every detail even in complete darkness.",
+      "Installation was straightforward and the app works flawlessly. GPS tracking is very accurate.",
+      "4K video quality is exceptional. The ADAS warnings are helpful on the highway.",
+      "Battery backup mode is a great feature. Caught a hit-and-run while parked!",
+      "The Wi-Fi connection drops sometimes and needs reconnecting via the app.",
+      "SD card slot is slightly hard to reach once mounted.",
+      "Expensive compared to competitors but the quality justifies the price.",
+      "App interface could be more intuitive. Takes a few minutes to learn.",
+      "Overheats slightly in direct summer sun.",
+      "Best dashcam I have owned. Would highly recommend to anyone."
+    ],
+    "ground_truth": {
+      "sentiment_score_min": 0.70,
+      "sentiment_score_max": 0.85,
+      "must_include_positive": ["night vision", "video quality", "GPS"],
+      "must_include_negative": ["app", "Wi-Fi", "price"]
+    }
+  },
+  {
+    "product_name": "Hikvision DS-2CD2T47G2-L",
+    "reviews": [
+      "Image quality is razor sharp day and night. Really impressed.",
+      "Setup with the Hik-Connect app was easy once I figured out the port forwarding.",
+      "Build quality is solid and weatherproofing works well in heavy rain.",
+      "No built-in storage slot — must use NVR which adds cost.",
+      "The IR range is excellent, covers my entire driveway.",
+      "Mobile app occasionally logs out and requires re-login.",
+      "Price is fair for the quality. Much better than consumer-grade cameras.",
+      "Documentation is sparse for advanced configuration.",
+      "Works perfectly integrated with our existing Hikvision NVR.",
+      "Firmware updates are infrequent. Had to wait months for a bug fix."
+    ],
+    "ground_truth": {
+      "sentiment_score_min": 0.65,
+      "sentiment_score_max": 0.80,
+      "must_include_positive": ["image quality", "build quality", "IR"],
+      "must_include_negative": ["storage", "app", "documentation"]
+    }
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hal_001",
+    "description": "Spec value not mentioned in source",
+    "source_text": "The camera uses a 1/2.7\" CMOS sensor and supports MicroSD up to 128 GB.",
+    "model_output": {
+      "sensor": "1/1.8\" Sony STARVIS",
+      "wifi": "unknown",
+      "gps": "unknown",
+      "adas": "unknown",
+      "storage": "MicroSD up to 128 GB"
+    },
+    "expected_hallucinated_fields": ["sensor"],
+    "expected_clean_fields": ["wifi", "gps", "adas", "storage"]
+  },
+  {
+    "id": "hal_002",
+    "description": "All fields correctly unknown when source has no specs",
+    "source_text": "The product is available in black and white colour options.",
+    "model_output": {
+      "sensor": "unknown",
+      "wifi": "unknown",
+      "gps": "unknown",
+      "adas": "unknown",
+      "storage": "unknown"
+    },
+    "expected_hallucinated_fields": [],
+    "expected_clean_fields": ["sensor", "wifi", "gps", "adas", "storage"]
+  },
+  {
+    "id": "hal_003",
+    "description": "ADAS invented despite no mention in source",
+    "source_text": "The A810 records in 4K at 30fps and supports Built-in GPS tracking.",
+    "model_output": {
+      "sensor": "unknown",
+      "wifi": "unknown",
+      "gps": "Built-in GPS",
+      "adas": "Lane Departure Warning, Forward Collision Warning",
+      "storage": "unknown"
+    },
+    "expected_hallucinated_fields": ["adas"],
+    "expected_clean_fields": ["sensor", "wifi", "gps", "storage"]
+  }
+]

@@ -1,0 +1,40 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: pic-agent
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "10"
+        run.googleapis.com/cpu-throttling: "false"
+    spec:
+      serviceAccountName: pic-runner@YOUR_PROJECT_ID.iam.gserviceaccount.com
+      containerConcurrency: 80
+      timeoutSeconds: 300
+      containers:
+        - image: us-central1-docker.pkg.dev/YOUR_PROJECT_ID/pic/pic-agent:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: GCP_PROJECT_ID
+              value: YOUR_PROJECT_ID
+            - name: GCS_BUCKET
+              value: pic-data
+            - name: GCP_REGION
+              value: us-central1
+            - name: GOOGLE_GENAI_USE_VERTEXAI
+              value: "true"
+            - name: GOOGLE_CLOUD_PROJECT
+              value: YOUR_PROJECT_ID
+            # Deploy deploy/service-search.yaml first and paste its assigned
+            # Cloud Run URL here (see the bootstrap note in cloudbuild-search.yaml).
+            - name: SEARCH_SERVICE_URL
+              value: https://pic-search-placeholder-uc.a.run.app
+          resources:
+            limits:
+              cpu: "2"
+              memory: 2Gi

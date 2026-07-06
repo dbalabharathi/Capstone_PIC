@@ -1,0 +1,41 @@
+steps:
+  # Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-agent:$COMMIT_SHA'
+      - '-f'
+      - 'deploy/Dockerfile'
+      - '.'
+
+  # Push to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-agent:$COMMIT_SHA'
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'pic-agent'
+      - '--image=us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-agent:$COMMIT_SHA'
+      - '--region=us-central1'
+      - '--platform=managed'
+      - '--no-allow-unauthenticated'
+      - '--service-account=pic-runner@$PROJECT_ID.iam.gserviceaccount.com'
+      - '--memory=2Gi'
+      - '--cpu=2'
+      - '--timeout=300'
+      - '--set-env-vars=GCP_PROJECT_ID=$PROJECT_ID,GCS_BUCKET=pic-data,GCP_REGION=us-central1,SEARCH_SERVICE_URL=$_SEARCH_URL,GOOGLE_GENAI_USE_VERTEXAI=true,GOOGLE_CLOUD_PROJECT=$PROJECT_ID'
+
+substitutions:
+  # Deploy pic-search first (deploy/cloudbuild-search.yaml) and pass its real
+  # assigned Cloud Run URL here — see the bootstrap note in that file.
+  _SEARCH_URL: 'https://pic-search-placeholder-uc.a.run.app'
+
+images:
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-agent:$COMMIT_SHA'

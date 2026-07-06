@@ -1,0 +1,23 @@
+# Environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets / local config — never commit real values, only .env.example
+.env
+.env.local
+*.pem
+*credentials*.json
+*service-account*.json
+
+# Local runtime artifacts
+data/
+evaluation/results/
+.pytest_cache/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

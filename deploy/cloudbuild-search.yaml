@@ -1,0 +1,53 @@
+steps:
+  # Build the search-service container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-search:$COMMIT_SHA'
+      - '-f'
+      - 'deploy/Dockerfile.search'
+      - '.'
+
+  # Push to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-search:$COMMIT_SHA'
+
+  # Deploy to Cloud Run
+  # NOTE — self-referential URL bootstrap (same class of problem as pic-ui needing
+  # pic-agent's URL in cloudbuild-ui.yaml, but here the service needs its OWN url):
+  #   1. First deploy with the placeholder below — it comes up, but its A2A agent
+  #      card will (wrongly) advertise SEARCH_SERVICE_PUBLIC_URL's placeholder host.
+  #   2. Get the real assigned URL:
+  #        gcloud run services describe pic-search --region=us-central1 \
+  #          --format='value(status.url)'
+  #   3. Re-run this build with _SEARCH_PUBLIC_URL set to that value (or
+  #      `gcloud run services update pic-search --set-env-vars=SEARCH_SERVICE_PUBLIC_URL=<url>`)
+  #      so the agent card advertises its real reachable address.
+  #   4. Deploy/update pic-agent (cloudbuild.yaml) with _SEARCH_URL set to the same value.
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'pic-search'
+      - '--image=us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-search:$COMMIT_SHA'
+      - '--region=us-central1'
+      - '--platform=managed'
+      # Search-only, read-only, no data mutation — kept simple with unauthenticated
+      # access rather than wiring ID-token auth into RemoteA2aAgent. Tighten with
+      # --no-allow-unauthenticated + IAM if this ever handles anything sensitive.
+      - '--allow-unauthenticated'
+      - '--service-account=pic-runner@$PROJECT_ID.iam.gserviceaccount.com'
+      - '--memory=1Gi'
+      - '--cpu=1'
+      - '--timeout=60'
+      - '--set-env-vars=GCP_PROJECT_ID=$PROJECT_ID,GCP_REGION=us-central1,SEARCH_SERVICE_PUBLIC_URL=$_SEARCH_PUBLIC_URL,GOOGLE_GENAI_USE_VERTEXAI=true,GOOGLE_CLOUD_PROJECT=$PROJECT_ID'
+
+substitutions:
+  _SEARCH_PUBLIC_URL: 'https://pic-search-placeholder-uc.a.run.app'
+
+images:
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/pic/pic-search:$COMMIT_SHA'
