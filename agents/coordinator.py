@@ -80,7 +80,7 @@ Pipeline (run in order):
 
 5. REPORT — call report_agent for EACH product:
    Input: product_name, specs, sentiment, comparison (if available), product_id
-   Collect: final reports.
+   Collect: final reports AND each report_agent response's `gcs_locations` array.
    Call this even when specs are mostly "unknown" or sentiment has zero reviews — sparse
    data is still worth reporting (it documents what's missing), and is never a reason to
    end the pipeline without a report.
@@ -90,7 +90,9 @@ After all steps complete, return a structured summary:
   "pipeline_status": "completed",
   "products_analysed": <int>,
   "reports_generated": <int>,
-  "report_locations": ["gs://pic-data/reports/<name>_executive.md", ...]
+  "report_locations": [<every gs:// URI from every report_agent response's gcs_locations,
+                         copied verbatim — never construct or guess a gs:// path yourself,
+                         the bucket name is environment-specific>, ...]
 }
 
 `reports_generated` counts ONLY executive reports produced by report_agent in step 5 — NOT

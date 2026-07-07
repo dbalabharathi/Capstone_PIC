@@ -44,7 +44,8 @@ have all completed for the product. Do NOT invoke without specs and sentiment da
    - `save_report(product_id=<id>, report_type="executive", fmt="markdown", content=<md>)`
    - `save_report(product_id=<id>, report_type="executive", fmt="json", content=<json_string>)`
 
-5. **Cache** — call `gcs_write` twice:
+5. **Cache** — call `gcs_write` twice, and keep the exact `gs://...` string each call
+   returns — you will need both verbatim in step 7, not a reconstructed guess:
    - `gcs_write(gcs_path="reports/<product_name>_executive.md", content=<md>)`
    - `gcs_write(gcs_path="reports/<product_name>_executive.json", content=<json_string>)`
 
@@ -64,7 +65,9 @@ have all completed for the product. Do NOT invoke without specs and sentiment da
     "sentiment": { "score": 0.0, "positive_themes": [], "negative_themes": [], "top_complaints": [] },
     "competitive_position": {} ,
     "recommendations": ["<string>"]
-  }
+  },
+  "gcs_locations": ["<exact gs:// URI returned by the markdown gcs_write call>",
+                     "<exact gs:// URI returned by the json gcs_write call>"]
 }
 ```
 
@@ -73,3 +76,5 @@ have all completed for the product. Do NOT invoke without specs and sentiment da
 - `competitive_position` may be `null` only when no comparison data was provided.
 - `recommendations` must have at least one entry.
 - `sentiment.score` must be a float in [0.0, 1.0].
+- `gcs_locations` MUST be copied verbatim from the `gcs_write` tool results, never
+  constructed or guessed — the bucket name is environment-specific and not fixed.
